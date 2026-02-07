@@ -1,8 +1,9 @@
+from app.routes import users, auth
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
 
-from app.routes import auth ,users
 
 app=FastAPI(
     title="FastAPI auth backend",

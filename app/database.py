@@ -21,24 +21,22 @@ def get_async_db_url() ->str:
     return async_db_url
 
 engine = create_async_engine(
-    get_async_db_url(),
-    echo=True
+    get_async_db_url()
 )
 
 AsyncSessionLocal = async_sessionmaker(
     bind=engine,
     class_=AsyncSession,
-    expires_on_commit=False
+    expire_on_commit=False
 )
 
 Base = declarative_base()
 
 async def get_async_db():
     async with AsyncSessionLocal() as session:
-        try:
-            yield session
-        finally:
-            await session.close()
+        yield session
+      
+
             
         
         
